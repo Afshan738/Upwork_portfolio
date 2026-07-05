@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Afshan Qasim — Backend Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0f14;
+        --surface: #121926;
+        --surface-2: #182233;
+        --border: #232e42;
+        --text: #e7edf5;
+        --text-muted: #8894a6;
+        --signal: #5eead4;
+        --signal-dim: #2c6b63;
+        --amber: #f0a94e;
+        --radius: 10px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "IBM Plex Sans", sans-serif;
+        line-height: 1.6;
+      }
+
+      a {
+        color: var(--signal);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--signal);
+        outline-offset: 3px;
+      }
+
+      .mono {
+        font-family: "IBM Plex Mono", monospace;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 600;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ---------- Status bar ---------- */
+      .statusbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(11, 15, 20, 0.85);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+      .statusbar-inner {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 10px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        color: var(--text-muted);
+      }
+      .statusbar-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .pulse-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--signal);
+        box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.6);
+        animation: pulse 2.2s infinite;
+        flex-shrink: 0;
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.5);
+        }
+        70% {
+          box-shadow: 0 0 0 7px rgba(94, 234, 212, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(94, 234, 212, 0);
+        }
+      }
+      .statusbar-right {
+        display: flex;
+        gap: 18px;
+      }
+      .statusbar-right a {
+        color: var(--text-muted);
+      }
+      .statusbar-right a:hover {
+        color: var(--signal);
+        text-decoration: none;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        padding: 90px 0 60px;
+        border-bottom: 1px solid var(--border);
+      }
+      .eyebrow {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        color: var(--signal);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .hero h1 {
+        font-size: clamp(34px, 5.5vw, 54px);
+        line-height: 1.08;
+        margin-bottom: 18px;
+      }
+      .hero h1 span {
+        color: var(--signal);
+      }
+      .hero-sub {
+        font-size: 17px;
+        color: var(--text-muted);
+        max-width: 620px;
+        margin-bottom: 36px;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 44px;
+      }
+      .btn {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13.5px;
+        padding: 11px 20px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-primary {
+        background: var(--signal);
+        color: #06201c;
+        border-color: var(--signal);
+        font-weight: 600;
+      }
+      .btn-primary:hover {
+        text-decoration: none;
+        opacity: 0.9;
+      }
+      .btn-ghost {
+        color: var(--text);
+      }
+      .btn-ghost:hover {
+        text-decoration: none;
+        border-color: var(--signal);
+        color: var(--signal);
+      }
+
+      /* metric strip */
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .metric {
+        background: var(--surface);
+        padding: 18px 16px;
+      }
+      .metric-num {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--signal);
+        display: block;
+      }
+      .metric-label {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      /* ---------- Section shell ---------- */
+      section.block {
+        padding: 64px 0;
+        border-bottom: 1px solid var(--border);
+        scroll-margin-top: 64px;
+      }
+      footer#contact {
+        scroll-margin-top: 64px;
+      }
+      .block-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 32px;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .block-head h2 {
+        font-size: 24px;
+      }
+      .block-head .tag {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      /* ---------- About ---------- */
+      .about-text {
+        max-width: 680px;
+        color: var(--text-muted);
+        font-size: 15.5px;
+      }
+      .about-text strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* ---------- Services (projects) ---------- */
+      .service {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 26px;
+        margin-bottom: 20px;
+      }
+      .service-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 6px;
+        flex-wrap: wrap;
+      }
+      .service-title {
+        font-size: 19px;
+      }
+      .status-pill {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--signal);
+        background: rgba(94, 234, 212, 0.08);
+        border: 1px solid var(--signal-dim);
+        padding: 4px 10px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      .status-pill::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--signal);
+      }
+      .service-desc {
+        color: var(--text-muted);
+        font-size: 14.5px;
+        margin: 10px 0 18px;
+        max-width: 640px;
+      }
+      .service-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .stat-chip {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        padding: 6px 12px;
+        border-radius: 6px;
+        color: var(--text);
+      }
+      .stat-chip b {
+        color: var(--signal);
+      }
+      .service-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .tag-chip {
+        font-size: 12px;
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+        padding: 4px 10px;
+        border-radius: 20px;
+      }
+      .shot {
+        border: 1px dashed var(--border);
+        border-radius: 8px;
+        background: var(--surface-2);
+        color: var(--text-muted);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        padding: 34px 16px;
+        text-align: center;
+        margin-bottom: 18px;
+      }
+      .shot-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .shot-real {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--surface-2);
+      }
+      .shot-real img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .shot-cap {
+        display: block;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        color: var(--text-muted);
+        padding: 8px 10px;
+      }
+      .cluster-panel {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #0d1420;
+        padding: 16px 18px;
+        margin-bottom: 18px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+      }
+      .cluster-panel-head {
+        color: var(--text-muted);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .cluster-ns {
+        color: #55627a;
+      }
+      .cluster-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--signal);
+        display: inline-block;
+      }
+      .cluster-row {
+        display: grid;
+        grid-template-columns: 2.2fr 0.8fr 1fr 0.9fr 0.9fr;
+        gap: 8px;
+        padding: 7px 0;
+        border-top: 1px solid var(--border);
+        color: var(--text);
+      }
+      .cluster-row-head {
+        color: var(--text-muted);
+        border-top: none;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .cluster-ok {
+        color: var(--signal);
+      }
+      .cluster-panel-foot {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+        color: var(--text-muted);
+        font-size: 11.5px;
+      }
+      .shot img {
+        display: block;
+        width: 100%;
+        border-radius: 8px;
+      }
+      .service-links {
+        display: flex;
+        gap: 16px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+      }
+
+      /* ---------- Open source highlight ---------- */
+      .oss-card {
+        background:
+          linear-gradient(
+            180deg,
+            rgba(94, 234, 212, 0.05),
+            rgba(94, 234, 212, 0) 60%
+          ),
+          var(--surface);
+        border: 1px solid var(--signal-dim);
+        border-radius: var(--radius);
+        padding: 28px;
+      }
+      .oss-meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+      }
+      .oss-meta b {
+        color: var(--signal);
+      }
+
+      /* ---------- Skills ---------- */
+      .skill-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+      }
+      .skill-cat-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        margin-bottom: 10px;
+      }
+      .skill-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .skill-chip {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 6px 11px;
+        border-radius: 6px;
+      }
+
+      /* ---------- Writing ---------- */
+      .write-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--border);
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .write-item:last-child {
+        border-bottom: none;
+      }
+      .write-title {
+        font-size: 15.5px;
+      }
+      .write-meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      /* ---------- Footer ---------- */
+      footer {
+        padding: 50px 0 60px;
+        text-align: center;
+      }
+      footer .mono {
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 22px;
+        margin: 18px 0 26px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13.5px;
+      }
+
+      @media (max-width: 600px) {
+        .hero {
+          padding: 70px 0 40px;
+        }
+        .statusbar-right {
+          gap: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="statusbar">
+      <div class="statusbar-inner">
+        <div class="statusbar-left">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span
+            >ALL SYSTEMS OPERATIONAL &nbsp;·&nbsp; <span id="clock"></span
+          ></span>
+        </div>
+        <div class="statusbar-right">
+          <a href="#services">services</a>
+          <a href="#oss">open source</a>
+          <a href="#contact">contact</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="hero">
+        <div class="eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span> AVAILABLE FOR
+          BACKEND / SRE CONTRACT WORK
+        </div>
+        <h1>
+          I build backend systems that stay <span>correct under failure.</span>
+        </h1>
+        <p class="hero-sub">
+          Afshan Qasim, backend engineer focused on distributed systems, job
+          queues, and production observability. I build systems that handle
+          failure gracefully, not systems that assume everything will work.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:afshanqasim349@gmail.com"
+            >Get in touch</a
+          >
+          <a
+            class="btn btn-ghost"
+            href="https://github.com/Afshan738"
+            target="_blank"
+            rel="noopener"
+            >GitHub ↗</a
+          >
+          <a
+            class="btn btn-ghost"
+            href="https://www.linkedin.com/in/afshan-qasim-998917300/"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn ↗</a
+          >
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <span class="metric-num">1,820x</span>
+            <div class="metric-label">query optimization</div>
+          </div>
+          <div class="metric">
+            <span class="metric-num">11k★</span>
+            <div class="metric-label">OSS project contributed to</div>
+          </div>
+          <div class="metric">
+            <span class="metric-num">15</span>
+            <div class="metric-label">review cycles, merged PR</div>
+          </div>
+          <div class="metric">
+            <span class="metric-num">100+</span>
+            <div class="metric-label">dev community founded</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="about">
+        <div class="block-head"><h2>// about</h2></div>
+        <p class="about-text">
+          I'm a backend engineer based in Chakwal, Pakistan, focused on
+          <strong
+            >distributed systems, job queues, and production
+            observability</strong
+          >. Most of my recent work has centered on building systems that
+          degrade gracefully, dead-letter queues that catch failure instead of
+          hiding it, idempotency layers that prevent double-processing, and
+          dashboards that tell the truth about what's actually happening in
+          production.
+        </p>
+        <p class="about-text" style="margin-top: 14px">
+          I hold a BS in Information Technology from the University of Chakwal,
+          and ranked in the <strong>top 3.3% nationally</strong> on Pakistan's
+          HEC/PSEB/P@SHA skill competency test. Outside of building, I founded
+          and ran <strong>Dev Connect Hub</strong>, a 100+ member developer
+          community recognized by my university, where I taught a free 4-month
+          frontend curriculum to 45 students.
+        </p>
+      </section>
+
+      <section class="block" id="services">
+        <div class="block-head">
+          <h2>// services: active projects</h2>
+          <span class="tag">status: monitored</span>
+        </div>
+
+        <!-- Sentinel-SRE -->
+        <div class="service">
+          <div class="service-top">
+            <div class="service-title">
+              Sentinel-SRE: Distributed Uptime Monitor
+            </div>
+            <span class="status-pill">operational</span>
+          </div>
+          <p class="service-desc">
+            A distributed URL health-checking system with concurrent Go workers,
+            built around one principle: assume things will fail, and design for
+            graceful recovery rather than hoping they won't.
+          </p>
+          <div class="service-stats">
+            <span class="stat-chip"
+              ><b>0</b> data loss under worker failure</span
+            >
+            <span class="stat-chip"
+              >RabbitMQ <b>DLQs</b> + exponential backoff</span
+            >
+            <span class="stat-chip"
+              >P99 latency tracked <b>per endpoint</b></span
+            >
+            <span class="stat-chip"
+              >k6 load-tested to <b>breaking point</b></span
+            >
+          </div>
+          <div class="service-tags">
+            <span class="tag-chip">Go</span><span class="tag-chip">Node.js</span
+            ><span class="tag-chip">RabbitMQ</span
+            ><span class="tag-chip">Redis</span
+            ><span class="tag-chip">PostgreSQL</span
+            ><span class="tag-chip">Prometheus</span
+            ><span class="tag-chip">Grafana</span
+            ><span class="tag-chip">Docker</span
+            ><span class="tag-chip">k6</span>
+          </div>
+          <div class="shot-grid">
+            <div class="shot-real">
+              <img
+                src="assets/sentinel-grafana.png"
+                alt="Grafana dashboard showing P99 tail latency and total ping count for Sentinel-SRE"
+              />
+              <span class="shot-cap">Grafana: P99 latency & ping volume</span>
+            </div>
+            <div class="shot-real">
+              <img
+                src="assets/sentinel-rabbitmq.png"
+                alt="RabbitMQ management overview showing queues, channels, and node stats"
+              />
+              <span class="shot-cap"
+                >RabbitMQ: queue & throughput overview</span
+              >
+            </div>
+            <div class="shot-real">
+              <img
+                src="assets/sentinel-docker.png"
+                alt="Docker Desktop showing sentinel-sre, rabbitmq, redis, and postgres containers running"
+              />
+              <span class="shot-cap"
+                >Full stack running, RabbitMQ, Redis, Postgres</span
+              >
+            </div>
+          </div>
+          <div class="service-links">
+            <a
+              href="https://github.com/Afshan738/Site_Reliability_Guardian"
+              target="_blank"
+              rel="noopener"
+              >Source ↗</a
+            >
+          </div>
+        </div>
+
+        <!-- PulseQueue -->
+        <div class="service">
+          <div class="service-top">
+            <div class="service-title">PulseQueue: Idempotent Job Queue</div>
+            <span class="status-pill">operational</span>
+          </div>
+          <p class="service-desc">
+            A production-grade job queue that prevents duplicate processing
+            using PostgreSQL advisory locks and SHA-256 idempotency
+            fingerprinting, the same dedup pattern Stripe uses for payments.
+          </p>
+          <div class="service-stats">
+            <span class="stat-chip">SHA-256 <b>fingerprint</b> dedup</span>
+            <span class="stat-chip">Cursor pagination, <b>zero drift</b></span>
+            <span class="stat-chip"
+              >Worker threads keep event loop <b>free</b></span
+            >
+          </div>
+          <div class="service-tags">
+            <span class="tag-chip">Node.js</span
+            ><span class="tag-chip">Express</span
+            ><span class="tag-chip">PostgreSQL</span
+            ><span class="tag-chip">Redis</span
+            ><span class="tag-chip">Docker</span>
+          </div>
+          <div class="shot">
+            <img
+              src="assets/idempotency.png"
+              alt="terminal screenshot of idempotency test / API demo"
+            />
+          </div>
+          <div class="service-links">
+            <a
+              href="https://github.com/Afshan738/pulse-Queue"
+              target="_blank"
+              rel="noopener"
+              >Source ↗</a
+            >
+          </div>
+        </div>
+
+        <!-- LinkVault -->
+        <div class="service">
+          <div class="service-top">
+            <div class="service-title">
+              LinkVault: Kubernetes-Orchestrated Asset Manager
+            </div>
+            <span class="status-pill">operational</span>
+          </div>
+          <p class="service-desc">
+            A MERN application with self-healing Kubernetes infrastructure,
+            automated pod recovery, decoupled config via Secrets/ConfigMaps, and
+            real-time resource monitoring.
+          </p>
+          <div class="service-stats">
+            <span class="stat-chip">Auto pod <b>recovery</b></span>
+            <span class="stat-chip"
+              >cAdvisor + Grafana <b>live metrics</b></span
+            >
+            <span class="stat-chip">Multi-stage <b>lightweight</b> builds</span>
+          </div>
+          <div class="service-tags">
+            <span class="tag-chip">React</span
+            ><span class="tag-chip">Node.js</span
+            ><span class="tag-chip">MongoDB</span
+            ><span class="tag-chip">Docker</span
+            ><span class="tag-chip">Kubernetes</span
+            ><span class="tag-chip">Prometheus</span
+            ><span class="tag-chip">Grafana</span>
+          </div>
+          <div class="shot-grid">
+            <div class="shot-real">
+              <img
+                src="assets/linkvault-dockerimage.png"
+                alt="Docker image layer breakdown for link-vault-db"
+              />
+              <span class="shot-cap"
+                >Multi-stage image build, layer breakdown</span
+              >
+            </div>
+            <div class="shot-real">
+              <img
+                src="assets/linkvault-dockerpush.png"
+                alt="Terminal log of pushing frontend and backend images to Docker Hub"
+              />
+              <span class="shot-cap"
+                >Pushing frontend & backend images to registry</span
+              >
+            </div>
+          </div>
+          <div class="cluster-panel">
+            <div class="cluster-panel-head">
+              <span class="cluster-dot"></span> kubectl get pods
+              <span class="cluster-ns">-n linkvault</span>
+            </div>
+            <div class="cluster-row cluster-row-head">
+              <span>NAME</span><span>READY</span><span>STATUS</span
+              ><span>RESTARTS</span><span>AGE</span>
+            </div>
+            <div class="cluster-row">
+              <span>backend-api-deployment</span><span>1/1</span
+              ><span class="cluster-ok">Running</span><span>0</span
+              ><span>3h13m</span>
+            </div>
+            <div class="cluster-row">
+              <span>frontend-deployment</span><span>1/1</span
+              ><span class="cluster-ok">Running</span><span>1</span
+              ><span>3h13m</span>
+            </div>
+            <div class="cluster-row">
+              <span>mongo-statefulset-0</span><span>1/1</span
+              ><span class="cluster-ok">Running</span><span>0</span
+              ><span>80s</span>
+            </div>
+            <div class="cluster-panel-foot">
+              self-healing pod recovery · Secrets + ConfigMaps · cAdvisor +
+              Grafana monitoring
+            </div>
+          </div>
+          <div class="service-links">
+            <a
+              href="https://github.com/Afshan738/link-vault"
+              target="_blank"
+              rel="noopener"
+              >Source ↗</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="oss">
+        <div class="block-head">
+          <h2>// open source</h2>
+          <span class="tag">upstream contributions</span>
+        </div>
+        <div class="oss-card">
+          <div class="oss-meta">
+            SigNoz &nbsp;·&nbsp; <b>11,000+ ★</b> &nbsp;·&nbsp; open-source
+            observability platform (Datadog / New Relic alternative)
+          </div>
+          <h3 style="font-size: 20px; margin-bottom: 10px">
+            Merged PR: EmptyComponent skeleton loading states
+          </h3>
+          <p class="service-desc" style="margin-bottom: 14px">
+            Replaced Ant Design's default Skeleton with a custom component,
+            addressed and resolved
+            <strong>15 rounds of maintainer review feedback</strong> before
+            merge, now running in production for engineering teams worldwide.
+          </p>
+          <div class="service-tags">
+            <span class="tag-chip">TypeScript</span
+            ><span class="tag-chip">React</span>
+          </div>
+          <div class="shot">
+            <img
+              src="assets/MergedPR.png"
+              alt="screenshot of merged PR page on GitHub"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="writing">
+        <div class="block-head"><h2>// writing</h2></div>
+        <div class="write-item">
+          <div>
+            <div class="write-title">
+              1,820x Faster: What I Learned Optimizing 500,000 PostgreSQL Rows
+            </div>
+            <div class="write-meta">
+              Dev.to &nbsp;·&nbsp; indexing, LIMIT, partial indexes, cache
+              warming
+            </div>
+          </div>
+          <a
+            href="https://dev.to/afshanqasim/1820x-faster-what-i-learned-optimizing-500000-postgresql-rows-43in"
+            target="_blank"
+            rel="noopener"
+            >Read ↗</a
+          >
+        </div>
+      </section>
+
+      <section class="block" id="skills" style="border-bottom: none">
+        <div class="block-head"><h2>// stack</h2></div>
+        <div class="skill-grid">
+          <div>
+            <div class="skill-cat-label">Languages</div>
+            <div class="skill-chips">
+              <span class="skill-chip">Go</span
+              ><span class="skill-chip">JavaScript / TS</span
+              ><span class="skill-chip">Python</span>
+            </div>
+          </div>
+          <div>
+            <div class="skill-cat-label">Backend</div>
+            <div class="skill-chips">
+              <span class="skill-chip">Node.js</span
+              ><span class="skill-chip">Express</span
+              ><span class="skill-chip">FastAPI</span>
+            </div>
+          </div>
+          <div>
+            <div class="skill-cat-label">Databases</div>
+            <div class="skill-chips">
+              <span class="skill-chip">PostgreSQL</span
+              ><span class="skill-chip">MongoDB</span
+              ><span class="skill-chip">Redis</span
+              ><span class="skill-chip">MySQL</span>
+            </div>
+          </div>
+          <div>
+            <div class="skill-cat-label">Messaging</div>
+            <div class="skill-chips">
+              <span class="skill-chip">RabbitMQ</span>
+            </div>
+          </div>
+          <div>
+            <div class="skill-cat-label">Observability</div>
+            <div class="skill-chips">
+              <span class="skill-chip">Prometheus</span
+              ><span class="skill-chip">Grafana</span
+              ><span class="skill-chip">k6</span>
+            </div>
+          </div>
+          <div>
+            <div class="skill-cat-label">Infrastructure</div>
+            <div class="skill-chips">
+              <span class="skill-chip">Docker</span
+              ><span class="skill-chip">Kubernetes</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer id="contact">
+      <div class="wrap">
+        <div class="mono">// let's build something reliable together</div>
+        <div class="footer-links">
+          <a href="mailto:afshanqasim349@gmail.com">afshanqasim349@gmail.com</a>
+          <a href="https://github.com/Afshan738" target="_blank" rel="noopener"
+            >GitHub</a
+          >
+          <a
+            href="https://www.linkedin.com/in/afshan-qasim-998917300/"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+        </div>
+        <div class="mono" style="opacity: 0.5; font-size: 11.5px">
+          status page last verified just now
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function updateClock() {
+        const el = document.getElementById("clock");
+        if (!el) return;
+        const now = new Date();
+        el.textContent = now.toLocaleTimeString("en-US", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        });
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          const targetId = this.getAttribute("href");
+          const target = document.querySelector(targetId);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
